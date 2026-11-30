@@ -1,0 +1,76 @@
+<h1 class="mb-6 text-2xl font-semibold">{{ 'maps.title' | translate }}</h1>
+<div class="grid gap-6 lg:grid-cols-[22rem_1fr]">
+  <section class="card space-y-4">
+    <app-place-autocomplete
+      inputId="origin"
+      [label]="'maps.origin' | translate"
+      [value]="originLabel()"
+      (selected)="pickOrigin($event)"
+      (cleared)="origin.set(null)"
+    />
+    <button type="button" class="text-xs text-brand hover:underline" (click)="useMyLocation()">
+      {{ 'maps.useMyLocation' | translate }}
+    </button>
+    <app-place-autocomplete
+      inputId="destination"
+      [label]="'maps.destination' | translate"
+      [value]="destinationLabel()"
+      (selected)="pickDestination($event)"
+      (cleared)="destination.set(null)"
+    />
+
+    <div>
+      <label class="label" for="mode">{{ 'maps.mode' | translate }}</label>
+      <select id="mode" class="field" [ngModel]="mode()" (ngModelChange)="mode.set($event)">
+        @for (option of modes(); track option.mode) {
+          <option [value]="option.mode" [disabled]="!option.supported">
+            {{ 'maps.modes.' + option.mode | translate
+            }}{{ option.supported ? '' : ' (' + ('maps.unsupported' | translate) + ')' }}
+          </option>
+        }
+      </select>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-primary w-full"
+      (click)="calculate()"
+      [disabled]="calculating()"
+    >
+      @if (calculating()) {
+        <app-spinner size="h-4 w-4" />
+      } @else {
+        <app-icon name="paper-airplane" size="h-4 w-4" />
+      }
+      {{ 'maps.calculate' | translate }}
+    </button>
+
+    @if (route(); as current) {
+      <dl class="grid grid-cols-2 gap-3 text-sm">
+        <div>
+          <dt class="label">{{ 'maps.distance' | translate }}</dt>
+          <dd data-testid="route-distance">{{ distance(current) }}</dd>
+        </div>
+        <div>
+          <dt class="label">{{ 'maps.duration' | translate }}</dt>
+          <dd data-testid="route-duration">{{ duration(current) }}</dd>
+        </div>
+        <div class="col-span-2">
+          <dt class="label">{{ 'maps.provider' | translate }}</dt>
+          <dd class="truncate">{{ current.provider }}</dd>
+        </div>
+      </dl>
+      <button type="button" class="btn btn-ghost w-full" (click)="toggleNavigation()">
+        <app-icon [name]="navigating() ? 'stop' : 'play'" size="h-4 w-4" />
+        {{ (navigating() ? 'maps.stopNavigation' : 'maps.startNavigation') | translate }}
+      </button>
+    }
+  </section>
+
+  <app-map
+    [origin]="origin()"
+    [destination]="destination()"
+    [route]="route()?.geometry ?? []"
+    [position]="position()"
+  />
+</div>

@@ -1,0 +1,11 @@
+<input
+  type="date"
+  class="field [color-scheme:dark]"
+  [class.field-error]="invalid()"
+  [value]="value()"
+  [attr.min]="min() || null"
+  [attr.max]="max() || null"
+  [disabled]="disabled()"
+  (input)="change($event)"
+  (blur)="touched()"
+/>

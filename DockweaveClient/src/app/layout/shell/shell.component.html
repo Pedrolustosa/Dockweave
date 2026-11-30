@@ -1,0 +1,34 @@
+<div class="flex min-h-screen">
+  <aside
+    class="hidden w-64 shrink-0 flex-col border-r border-line bg-panel md:flex"
+    [class.!flex]="menuOpen()"
+    [class.fixed]="menuOpen()"
+    [class.inset-y-0]="menuOpen()"
+    [class.z-40]="menuOpen()"
+  >
+    <div class="flex items-center gap-2 px-6 py-5">
+      <span class="rounded-lg bg-brand/10 p-2 text-brand"
+        ><app-icon name="truck" size="h-6 w-6"
+      /></span>
+      <span class="text-lg font-semibold">{{ 'app.name' | translate }}</span>
+    </div>
+    <nav class="flex flex-1 flex-col gap-1 px-3">
+      @for (item of items(); track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="bg-brand/10 text-brand"
+          class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted transition hover:bg-panel-2 hover:text-ink"
+          (click)="menuOpen.set(false)"
+        >
+          <app-icon [name]="item.icon" size="h-5 w-5" />
+          {{ item.label | translate }}
+        </a>
+      }
+    </nav>
+    <p class="px-6 py-4 text-xs text-muted">{{ 'app.tagline' | translate }}</p>
+  </aside>
+  <div class="flex min-w-0 flex-1 flex-col">
+    <app-navbar (toggleMenu)="menuOpen.set(!menuOpen())" />
+    <main class="flex-1 p-4 md:p-8"><router-outlet /></main>
+  </div>
+</div>

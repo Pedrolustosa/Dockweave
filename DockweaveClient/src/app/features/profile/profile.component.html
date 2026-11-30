@@ -1,0 +1,161 @@
+<h1 class="mb-6 text-2xl font-semibold">{{ 'profile.title' | translate }}</h1>
+<div class="mb-6 flex gap-2 border-b border-line">
+  @for (tab of tabs; track tab) {
+    <button
+      type="button"
+      class="-mb-px border-b-2 px-4 py-2 text-sm transition"
+      [class]="
+        activeTab() === tab
+          ? 'border-brand text-brand'
+          : 'border-transparent text-muted hover:text-ink'
+      "
+      (click)="activeTab.set(tab)"
+    >
+      {{ 'profile.tabs.' + tab | translate }}
+    </button>
+  }
+</div>
+
+@if (loading()) {
+  <app-spinner size="h-8 w-8" />
+} @else {
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate class="max-w-3xl">
+    @if (activeTab() === 'personal') {
+      <section class="card grid gap-4 sm:grid-cols-2">
+        <div class="sm:col-span-2">
+          <label class="label" for="pf-name">{{ 'profile.displayName' | translate }}</label>
+          <input id="pf-name" class="field" formControlName="displayName" />
+          <app-field-error [control]="form.controls.displayName" />
+        </div>
+        <div>
+          <span class="label">{{ 'profile.dateOfBirth' | translate }}</span>
+          <app-date-picker formControlName="dateOfBirth" [max]="today" />
+          <app-field-error [control]="form.controls.dateOfBirth" />
+        </div>
+        <div>
+          <span class="label">{{ 'profile.phone' | translate }}</span>
+          <app-phone-input formControlName="phoneNumber" />
+          <app-field-error [control]="form.controls.phoneNumber" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="label" for="pf-picture">{{ 'profile.picture' | translate }}</label>
+          <input id="pf-picture" class="field" formControlName="profilePictureUrl" />
+          <app-field-error [control]="form.controls.profilePictureUrl" />
+        </div>
+      </section>
+    }
+
+    @if (activeTab() === 'address') {
+      <section class="card grid gap-4 sm:grid-cols-2" formGroupName="address">
+        <p class="text-xs text-muted sm:col-span-2">{{ 'profile.address.optional' | translate }}</p>
+        <div>
+          <label class="label" for="ad-cep">{{ 'profile.address.postalCode' | translate }}</label>
+          <div class="flex gap-2">
+            <input
+              id="ad-cep"
+              class="field"
+              formControlName="postalCode"
+              inputmode="numeric"
+              maxlength="9"
+              (blur)="lookupPostalCode()"
+            />
+            <button
+              type="button"
+              class="btn btn-ghost"
+              (click)="lookupPostalCode()"
+              [disabled]="lookingUp()"
+            >
+              @if (lookingUp()) {
+                <app-spinner size="h-4 w-4" />
+              } @else {
+                {{ 'profile.address.lookup' | translate }}
+              }
+            </button>
+          </div>
+          <app-field-error [control]="form.controls.address.controls.postalCode" />
+        </div>
+        <div>
+          <label class="label" for="ad-street">{{ 'profile.address.street' | translate }}</label>
+          <input id="ad-street" class="field" formControlName="street" />
+          <app-field-error [control]="form.controls.address.controls.street" />
+        </div>
+        <div>
+          <label class="label" for="ad-number">{{ 'profile.address.number' | translate }}</label>
+          <input id="ad-number" class="field" formControlName="number" />
+          <app-field-error [control]="form.controls.address.controls.number" />
+        </div>
+        <div>
+          <label class="label" for="ad-complement">{{
+            'profile.address.complement' | translate
+          }}</label>
+          <input id="ad-complement" class="field" formControlName="complement" />
+        </div>
+        <div>
+          <label class="label" for="ad-neighborhood">{{
+            'profile.address.neighborhood' | translate
+          }}</label>
+          <input id="ad-neighborhood" class="field" formControlName="neighborhood" />
+          <app-field-error [control]="form.controls.address.controls.neighborhood" />
+        </div>
+        <div>
+          <span class="label">{{ 'profile.address.state' | translate }}</span>
+          <app-select
+            formControlName="ibgeStateCode"
+            [options]="stateOptions()"
+            [placeholder]="'common.select' | translate"
+            (change)="stateChanged()"
+          />
+        </div>
+        <div class="sm:col-span-2">
+          <span class="label">{{ 'profile.address.municipality' | translate }}</span>
+          <app-select
+            formControlName="ibgeMunicipalityCode"
+            [options]="municipalityOptions()"
+            [placeholder]="'common.select' | translate"
+            (change)="municipalityChanged()"
+          />
+          <app-field-error [control]="form.controls.address.controls.city" />
+        </div>
+        <div class="sm:col-span-2">
+          <button
+            type="button"
+            class="text-sm text-red-400 hover:underline"
+            (click)="clearAddress()"
+          >
+            {{ 'profile.address.remove' | translate }}
+          </button>
+        </div>
+      </section>
+    }
+
+    @if (activeTab() === 'account') {
+      <section class="card grid gap-4 sm:grid-cols-2">
+        <div>
+          <span class="label">{{ 'profile.email' | translate }}</span>
+          <p>{{ profile()?.email }}</p>
+        </div>
+        <div>
+          <span class="label">{{ 'profile.status' | translate }}</span>
+          <p>{{ profile()?.status }}</p>
+        </div>
+        <div>
+          <span class="label">{{ 'profile.emailConfirmed' | translate }}</span>
+          <p>{{ (profile()?.emailConfirmed ? 'common.yes' : 'common.no') | translate }}</p>
+        </div>
+        <div>
+          <span class="label">{{ 'profile.createdAt' | translate }}</span>
+          <p>{{ profile()?.createdAtUtc | date: 'yyyy-MM-dd HH:mm' }}</p>
+        </div>
+      </section>
+    }
+
+    @if (activeTab() !== 'account') {
+      <button type="submit" class="btn btn-primary mt-5" [disabled]="saving()">
+        @if (saving()) {
+          <app-spinner size="h-4 w-4" />
+        }
+        {{ 'common.save' | translate }}
+      </button>
+    }
+  </form>
+}

@@ -1,0 +1,49 @@
+<app-auth-layout>
+  <h1 class="text-xl font-semibold">{{ 'auth.login.title' | translate }}</h1>
+  <p class="mb-5 text-sm text-muted">{{ 'auth.login.subtitle' | translate }}</p>
+  <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4" novalidate>
+    <div>
+      <label class="label" for="login-email">{{ 'auth.login.email' | translate }}</label>
+      <input
+        id="login-email"
+        type="email"
+        class="field"
+        formControlName="email"
+        autocomplete="email"
+      />
+      <app-field-error [control]="form.controls.email" />
+    </div>
+    <div>
+      <label class="label" for="login-password">{{ 'auth.login.password' | translate }}</label>
+      <input
+        id="login-password"
+        type="password"
+        class="field"
+        formControlName="password"
+        autocomplete="current-password"
+      />
+      <app-field-error [control]="form.controls.password" />
+    </div>
+    <label class="flex items-center gap-2 text-sm text-muted">
+      <input type="checkbox" formControlName="rememberMe" />
+      {{ 'auth.login.rememberMe' | translate }}
+    </label>
+    <button type="submit" class="btn btn-primary w-full" [disabled]="loading()">
+      @if (loading()) {
+        <app-spinner size="h-4 w-4" />
+      }
+      {{ 'auth.login.submit' | translate }}
+    </button>
+    @if (needsConfirmation()) {
+      <button type="button" class="w-full text-sm text-brand hover:underline" (click)="resend()">
+        {{ 'auth.login.resend' | translate }}
+      </button>
+    }
+  </form>
+  <p class="mt-5 text-center text-sm text-muted">
+    {{ 'auth.login.noAccount' | translate }}
+    <a routerLink="/register" class="text-brand hover:underline">{{
+      'auth.login.register' | translate
+    }}</a>
+  </p>
+</app-auth-layout>

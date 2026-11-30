@@ -1,0 +1,17 @@
+<div class="flex">
+  <span
+    class="inline-flex items-center rounded-l-lg border border-r-0 border-line bg-panel px-3 text-sm text-muted"
+    >+55</span
+  >
+  <input
+    type="tel"
+    inputmode="numeric"
+    class="field rounded-l-none"
+    [class.field-error]="invalid()"
+    [value]="display()"
+    [disabled]="disabled()"
+    placeholder="(11) 99999-8888"
+    (input)="change($event)"
+    (blur)="touched()"
+  />
+</div>

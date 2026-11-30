@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Dockweave.API/Dockweave.API.csproj" />
+    <Project Path="src/Dockweave.Application/Dockweave.Application.csproj" />
+    <Project Path="src/Dockweave.Domain/Dockweave.Domain.csproj" />
+    <Project Path="src/Dockweave.Infrastructure/Dockweave.Infrastructure.csproj" />
+    <Project Path="src/Dockweave.IoC/Dockweave.IoC.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Dockweave.UnitTests/Dockweave.UnitTests.csproj" />
+    <Project Path="tests/Dockweave.IntegrationTests/Dockweave.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

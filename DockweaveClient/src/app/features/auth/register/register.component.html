@@ -1,0 +1,66 @@
+<app-auth-layout>
+  <h1 class="text-xl font-semibold">{{ 'auth.register.title' | translate }}</h1>
+  <p class="mb-5 text-sm text-muted">{{ 'auth.register.subtitle' | translate }}</p>
+  <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4" novalidate>
+    <div>
+      <label class="label" for="reg-name">{{ 'auth.register.displayName' | translate }}</label>
+      <input id="reg-name" class="field" formControlName="displayName" autocomplete="name" />
+      <app-field-error [control]="form.controls.displayName" />
+    </div>
+    <div>
+      <label class="label" for="reg-email">{{ 'auth.register.email' | translate }}</label>
+      <input
+        id="reg-email"
+        type="email"
+        class="field"
+        formControlName="email"
+        autocomplete="email"
+      />
+      <app-field-error [control]="form.controls.email" />
+    </div>
+    <div>
+      <label class="label" for="reg-password">{{ 'auth.register.password' | translate }}</label>
+      <input
+        id="reg-password"
+        type="password"
+        class="field"
+        formControlName="password"
+        autocomplete="new-password"
+      />
+      <app-field-error [control]="form.controls.password" />
+    </div>
+    <div>
+      <span class="label">{{ 'auth.register.dateOfBirth' | translate }}</span>
+      <app-date-picker
+        formControlName="dateOfBirth"
+        [max]="today"
+        [invalid]="form.controls.dateOfBirth.invalid && form.controls.dateOfBirth.touched"
+      />
+      <app-field-error [control]="form.controls.dateOfBirth" />
+    </div>
+    <div>
+      <span class="label">{{ 'auth.register.phone' | translate }}</span>
+      <app-phone-input formControlName="phoneNumber" />
+      <app-field-error [control]="form.controls.phoneNumber" />
+    </div>
+    <div>
+      <label class="flex items-start gap-2 text-sm">
+        <input type="checkbox" class="mt-1" formControlName="termsAccepted" />
+        <span>{{ 'auth.register.terms' | translate }}</span>
+      </label>
+      <app-field-error [control]="form.controls.termsAccepted" />
+    </div>
+    <button type="submit" class="btn btn-primary w-full" [disabled]="loading()">
+      @if (loading()) {
+        <app-spinner size="h-4 w-4" />
+      }
+      {{ 'auth.register.submit' | translate }}
+    </button>
+  </form>
+  <p class="mt-5 text-center text-sm text-muted">
+    {{ 'auth.register.hasAccount' | translate }}
+    <a routerLink="/login" class="text-brand hover:underline">{{
+      'auth.register.login' | translate
+    }}</a>
+  </p>
+</app-auth-layout>

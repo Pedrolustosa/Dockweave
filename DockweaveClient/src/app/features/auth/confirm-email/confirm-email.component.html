@@ -1,0 +1,21 @@
+<app-auth-layout>
+  <h1 class="mb-4 text-xl font-semibold">{{ 'auth.confirm.title' | translate }}</h1>
+  @switch (state()) {
+    @case ('working') {
+      <p class="flex items-center gap-3 text-sm text-muted">
+        <app-spinner />{{ 'auth.confirm.working' | translate }}
+      </p>
+    }
+    @case ('success') {
+      <p class="text-sm text-emerald-400">{{ 'auth.confirm.success' | translate }}</p>
+    }
+    @case ('failure') {
+      <p class="text-sm text-red-400">{{ 'auth.confirm.failure' | translate }}</p>
+    }
+  }
+  @if (state() !== 'working') {
+    <a routerLink="/login" class="btn btn-primary mt-5 w-full">{{
+      'auth.confirm.goLogin' | translate
+    }}</a>
+  }
+</app-auth-layout>

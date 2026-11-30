@@ -1,0 +1,55 @@
+<h1 class="mb-6 text-2xl font-semibold">
+  {{ 'dashboard.welcome' | translate: { name: auth.user()?.displayName } }}
+</h1>
+<div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  <app-stat-card
+    [label]="'dashboard.account' | translate"
+    [value]="auth.user()?.email ?? ''"
+    icon="identification"
+  />
+  <app-stat-card
+    [label]="'dashboard.roles' | translate"
+    [value]="auth.user()?.roles?.length ?? 0"
+    icon="users"
+  />
+  <app-stat-card
+    [label]="'dashboard.permissions' | translate"
+    [value]="auth.user()?.permissions?.length ?? 0"
+    icon="key"
+  />
+  <app-stat-card
+    [label]="'dashboard.notifications' | translate"
+    [value]="hub.count()"
+    icon="bell"
+  />
+</div>
+
+<div class="mt-6 grid gap-6 lg:grid-cols-2">
+  <section class="card">
+    <h2 class="mb-3 font-semibold">{{ 'dashboard.permissionsByArea' | translate }}</h2>
+    <app-chart [config]="permissionsChart()" />
+  </section>
+  <section class="card">
+    <h2 class="font-semibold">{{ 'dashboard.docks' | translate }}</h2>
+    <p class="mb-3 text-xs text-muted">{{ 'dashboard.docksNote' | translate }}</p>
+    <app-chart [config]="docksChart()" />
+  </section>
+</div>
+
+<section class="card mt-6">
+  <div class="mb-3 flex items-center justify-between">
+    <h2 class="font-semibold">{{ 'dashboard.feed' | translate }}</h2>
+    <button type="button" class="btn btn-ghost" (click)="sendTest()">
+      {{ 'dashboard.sendTest' | translate }}
+    </button>
+  </div>
+  @for (item of hub.notifications(); track item.id) {
+    <article class="border-t border-line py-3 first:border-t-0">
+      <p class="text-sm font-medium">{{ item.title }}</p>
+      <p class="text-sm text-muted">{{ item.message }}</p>
+      <p class="text-xs text-muted">{{ item.createdAtUtc | date: 'yyyy-MM-dd HH:mm' }}</p>
+    </article>
+  } @empty {
+    <p class="text-sm text-muted">{{ 'dashboard.emptyFeed' | translate }}</p>
+  }
+</section>

@@ -1,0 +1,228 @@
+{
+  "app": {
+    "name": "Dockweave",
+    "tagline": "Orquestación inteligente de muelles y patio"
+  },
+  "common": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "loading": "Cargando...",
+    "search": "Buscar",
+    "select": "Seleccione",
+    "yes": "Sí",
+    "no": "No",
+    "back": "Volver",
+    "active": "Activo",
+    "inactive": "Inactivo",
+    "language": "Idioma",
+    "theme": "Tema",
+    "never": "Nunca",
+    "actions": "Acciones",
+    "status": "Estado",
+    "name": "Nombre"
+  },
+  "nav": {
+    "dashboard": "Panel",
+    "maps": "Mapas",
+    "profile": "Perfil",
+    "admin": "Administración",
+    "logout": "Salir",
+    "notifications": "Notificaciones"
+  },
+  "auth": {
+    "login": {
+      "title": "Iniciar sesión",
+      "subtitle": "Accede a tu cuenta Dockweave",
+      "email": "Correo",
+      "password": "Contraseña",
+      "submit": "Entrar",
+      "noAccount": "¿No tienes cuenta?",
+      "register": "Regístrate",
+      "resend": "Reenviar correo de confirmación",
+      "resent": "Si la cuenta existe, se envió un nuevo correo.",
+      "rememberMe": "Mantener sesión iniciada"
+    },
+    "register": {
+      "title": "Crear cuenta",
+      "subtitle": "Empieza a orquestar tus muelles",
+      "displayName": "Nombre completo",
+      "email": "Correo",
+      "password": "Contraseña",
+      "dateOfBirth": "Fecha de nacimiento",
+      "phone": "Teléfono (opcional)",
+      "terms": "Acepto los términos de uso y la política de privacidad",
+      "submit": "Registrarse",
+      "hasAccount": "¿Ya tienes cuenta?",
+      "login": "Entrar",
+      "success": "Cuenta creada. Confirma tu correo para entrar."
+    },
+    "confirm": {
+      "title": "Confirmación de correo",
+      "working": "Confirmando tu correo...",
+      "success": "Correo confirmado. Ya puedes entrar.",
+      "failure": "No fue posible confirmar el correo.",
+      "goLogin": "Ir al inicio de sesión"
+    }
+  },
+  "dashboard": {
+    "title": "Panel",
+    "welcome": "Bienvenido, {{name}}",
+    "account": "Cuenta",
+    "roles": "Perfiles de acceso",
+    "permissions": "Permisos",
+    "notifications": "Notificaciones recibidas",
+    "permissionsByArea": "Permisos por área",
+    "areas": {
+      "Profile": "Perfil",
+      "Users": "Usuarios",
+      "Roles": "Perfiles",
+      "Location": "Ubicación"
+    },
+    "feed": "Últimas notificaciones",
+    "emptyFeed": "Aún no hay notificaciones.",
+    "sendTest": "Enviar notificación de prueba",
+    "docks": "Ocupación de muelles (ejemplo)",
+    "docksNote": "Datos ilustrativos hasta que exista el módulo de agenda."
+  },
+  "profile": {
+    "title": "Mi perfil",
+    "tabs": {
+      "personal": "Datos personales",
+      "address": "Dirección",
+      "account": "Cuenta"
+    },
+    "displayName": "Nombre completo",
+    "dateOfBirth": "Fecha de nacimiento",
+    "phone": "Teléfono",
+    "picture": "URL de la foto",
+    "email": "Correo",
+    "status": "Estado",
+    "createdAt": "Creado el",
+    "emailConfirmed": "Correo confirmado",
+    "address": {
+      "postalCode": "Código postal (CEP)",
+      "street": "Calle",
+      "number": "Número",
+      "complement": "Complemento",
+      "neighborhood": "Barrio",
+      "city": "Ciudad",
+      "state": "Estado",
+      "municipality": "Municipio",
+      "lookup": "Buscar CEP",
+      "remove": "Eliminar dirección",
+      "optional": "Rellena para guardar una dirección"
+    },
+    "saved": "Perfil actualizado."
+  },
+  "maps": {
+    "title": "Mapas y rutas",
+    "origin": "Origen",
+    "destination": "Destino",
+    "mode": "Modo",
+    "calculate": "Calcular ruta",
+    "searching": "Buscando...",
+    "noResults": "Sin resultados",
+    "distance": "Distancia",
+    "duration": "Duración",
+    "provider": "Proveedor",
+    "startNavigation": "Iniciar navegación",
+    "stopNavigation": "Detener navegación",
+    "recalculated": "Ruta recalculada",
+    "useMyLocation": "Usar mi ubicación",
+    "modes": {
+      "Car": "Coche",
+      "Motorcycle": "Moto",
+      "PublicTransit": "Transporte público"
+    },
+    "unsupported": "no disponible",
+    "pickBoth": "Elige origen y destino de la lista.",
+    "geolocationDenied": "No se pudo obtener tu ubicación."
+  },
+  "admin": {
+    "title": "Administración",
+    "tabs": {
+      "users": "Usuarios",
+      "roles": "Perfiles y permisos"
+    },
+    "users": {
+      "email": "Correo",
+      "name": "Nombre",
+      "roles": "Perfiles",
+      "created": "Creado",
+      "activate": "Activar",
+      "deactivate": "Desactivar",
+      "updated": "Estado actualizado."
+    },
+    "roles": {
+      "permission": "Permiso",
+      "locked": "Bloqueado",
+      "saved": "Permisos del perfil actualizados.",
+      "save": "Guardar perfil"
+    }
+  },
+  "notifications": {
+    "connected": "Notificaciones en tiempo real conectadas",
+    "testSent": "Notificación de prueba enviada."
+  },
+  "validation": {
+    "invalid": "Valor inválido",
+    "required": "Campo obligatorio",
+    "email": "Correo inválido",
+    "minlength": "Mínimo {{requiredLength}} caracteres",
+    "password_requires_uppercase": "La contraseña necesita una mayúscula",
+    "password_requires_lowercase": "La contraseña necesita una minúscula",
+    "password_requires_digit": "La contraseña necesita un número",
+    "date_of_birth_invalid": "Fecha de nacimiento inválida",
+    "terms_must_be_accepted": "Acepta los términos para continuar",
+    "profile_picture_url_invalid": "URL de foto inválida",
+    "invalid_permission": "Permiso desconocido",
+    "phone": "Teléfono inválido",
+    "postalCode": "Código postal inválido"
+  },
+  "errors": {
+    "generic": "Algo salió mal. Inténtalo de nuevo.",
+    "network": "Sin conexión con el servidor.",
+    "unauthorized": "Sesión expirada. Inicia sesión de nuevo.",
+    "forbidden": "No tienes permiso para eso.",
+    "not_found": "Recurso no encontrado.",
+    "validation_failed": "Revisa los campos resaltados.",
+    "too_many_requests": "Demasiados intentos. Espera {{seconds}}s.",
+    "invalid_credentials": "Correo o contraseña incorrectos.",
+    "account_locked": "Cuenta bloqueada temporalmente por intentos inválidos.",
+    "email_not_confirmed": "Confirma tu correo antes de entrar.",
+    "email_already_registered": "Este correo ya está registrado.",
+    "invalid_confirmation_token": "Enlace de confirmación inválido o expirado.",
+    "user_inactive": "Esta cuenta está inactiva.",
+    "user_not_found": "Usuario no encontrado.",
+    "cannot_deactivate_self": "No puedes desactivar tu propia cuenta.",
+    "role_locked": "Este perfil no se puede modificar.",
+    "role_not_found": "Perfil no encontrado.",
+    "invalid_postal_code": "Código postal inválido.",
+    "postal_code_not_found": "Código postal no encontrado.",
+    "postal_code_provider_unavailable": "Servicio de CEP no disponible.",
+    "locality_provider_unavailable": "Servicio de localidades no disponible.",
+    "geocode_not_found": "Dirección no encontrada.",
+    "geocoding_provider_unavailable": "Servicio de búsqueda de direcciones no disponible.",
+    "route_not_found": "No se encontró ruta.",
+    "routing_provider_unavailable": "Servicio de rutas no disponible.",
+    "routing_provider_not_configured": "Servicio de rutas no configurado.",
+    "transport_mode_not_supported": "Modo de transporte no soportado.",
+    "internal_error": "Error interno del servidor.",
+    "invalid_request": "Solicitud inválida."
+  },
+  "errorPages": {
+    "403": {
+      "title": "Acceso denegado",
+      "message": "No tienes permiso para abrir esta página."
+    },
+    "404": {
+      "title": "Página no encontrada",
+      "message": "La dirección no existe."
+    },
+    "500": {
+      "title": "Error interno",
+      "message": "Algo falló en el servidor. Inténtalo de nuevo en unos instantes."
+    },
+    "home": "Ir al panel"
+  }
+}

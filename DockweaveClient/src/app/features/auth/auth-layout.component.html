@@ -1,0 +1,27 @@
+<div class="flex min-h-screen items-center justify-center p-4">
+  <div class="w-full max-w-md">
+    <div class="mb-6 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="rounded-lg bg-brand/10 p-2 text-brand"
+          ><app-icon name="truck" size="h-6 w-6"
+        /></span>
+        <span class="text-xl font-semibold">{{ 'app.name' | translate }}</span>
+      </div>
+      <select
+        class="field w-auto py-1.5"
+        [value]="language.current()"
+        (change)="change($event)"
+        [attr.aria-label]="'common.language' | translate"
+      >
+        @for (option of language.options; track option.code) {
+          <option [value]="option.code" [selected]="option.code === language.current()">
+            {{ option.label }}
+          </option>
+        }
+      </select>
+    </div>
+    <div class="card">
+      <ng-content />
+    </div>
+  </div>
+</div>

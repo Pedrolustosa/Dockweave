@@ -1,0 +1,42 @@
+<div class="relative">
+  <label class="label" [attr.for]="inputId()">{{ label() }}</label>
+  <div class="relative">
+    <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted"
+      ><app-icon name="map-pin" size="h-4 w-4"
+    /></span>
+    <input
+      [id]="inputId()"
+      class="field pl-9 pr-9"
+      autocomplete="off"
+      [value]="text()"
+      (input)="typed($event)"
+      (focus)="open.set(results().length > 0)"
+      (keydown.escape)="open.set(false)"
+    />
+    @if (loading()) {
+      <span class="absolute right-3 top-1/2 -translate-y-1/2"><app-spinner size="h-4 w-4" /></span>
+    }
+  </div>
+  @if (open()) {
+    <ul
+      class="absolute z-[1000] mt-1 max-h-64 w-full overflow-auto rounded-lg border border-line bg-panel shadow-xl"
+      role="listbox"
+    >
+      @for (item of results(); track item.label + item.latitude) {
+        <li>
+          <button
+            type="button"
+            class="flex w-full items-start gap-2 px-3 py-2 text-left text-sm hover:bg-panel-2"
+            (mousedown)="choose(item)"
+          >
+            <span class="mt-0.5 text-brand"><app-icon name="map-pin" size="h-4 w-4" /></span>
+            <span>{{ item.label }}</span>
+          </button>
+        </li>
+      }
+      @if (results().length === 0) {
+        <li class="px-3 py-2 text-sm text-muted">{{ 'maps.noResults' | translate }}</li>
+      }
+    </ul>
+  }
+</div>

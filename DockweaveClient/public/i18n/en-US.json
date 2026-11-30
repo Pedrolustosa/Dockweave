@@ -1,0 +1,228 @@
+{
+  "app": {
+    "name": "Dockweave",
+    "tagline": "Smart dock and yard orchestration"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "loading": "Loading...",
+    "search": "Search",
+    "select": "Select",
+    "yes": "Yes",
+    "no": "No",
+    "back": "Back",
+    "active": "Active",
+    "inactive": "Inactive",
+    "language": "Language",
+    "theme": "Theme",
+    "never": "Never",
+    "actions": "Actions",
+    "status": "Status",
+    "name": "Name"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "maps": "Maps",
+    "profile": "Profile",
+    "admin": "Administration",
+    "logout": "Sign out",
+    "notifications": "Notifications"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Access your Dockweave account",
+      "email": "E-mail",
+      "password": "Password",
+      "submit": "Sign in",
+      "noAccount": "No account yet?",
+      "register": "Sign up",
+      "resend": "Resend confirmation e-mail",
+      "resent": "If the account exists, a new e-mail was sent.",
+      "rememberMe": "Keep me signed in"
+    },
+    "register": {
+      "title": "Create account",
+      "subtitle": "Start orchestrating your docks",
+      "displayName": "Full name",
+      "email": "E-mail",
+      "password": "Password",
+      "dateOfBirth": "Date of birth",
+      "phone": "Phone (optional)",
+      "terms": "I accept the terms of use and the privacy policy",
+      "submit": "Sign up",
+      "hasAccount": "Already have an account?",
+      "login": "Sign in",
+      "success": "Account created. Confirm your e-mail to sign in."
+    },
+    "confirm": {
+      "title": "E-mail confirmation",
+      "working": "Confirming your e-mail...",
+      "success": "E-mail confirmed. You can sign in now.",
+      "failure": "The e-mail could not be confirmed.",
+      "goLogin": "Go to sign in"
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome, {{name}}",
+    "account": "Account",
+    "roles": "Access roles",
+    "permissions": "Permissions",
+    "notifications": "Notifications received",
+    "permissionsByArea": "Permissions by area",
+    "areas": {
+      "Profile": "Profile",
+      "Users": "Users",
+      "Roles": "Roles",
+      "Location": "Location"
+    },
+    "feed": "Latest notifications",
+    "emptyFeed": "No notifications yet.",
+    "sendTest": "Send test notification",
+    "docks": "Dock occupancy (sample)",
+    "docksNote": "Illustrative data until the scheduling module exists."
+  },
+  "profile": {
+    "title": "My profile",
+    "tabs": {
+      "personal": "Personal data",
+      "address": "Address",
+      "account": "Account"
+    },
+    "displayName": "Full name",
+    "dateOfBirth": "Date of birth",
+    "phone": "Phone",
+    "picture": "Picture URL",
+    "email": "E-mail",
+    "status": "Status",
+    "createdAt": "Created at",
+    "emailConfirmed": "E-mail confirmed",
+    "address": {
+      "postalCode": "Postal code (CEP)",
+      "street": "Street",
+      "number": "Number",
+      "complement": "Complement",
+      "neighborhood": "Neighborhood",
+      "city": "City",
+      "state": "State",
+      "municipality": "Municipality",
+      "lookup": "Look up CEP",
+      "remove": "Remove address",
+      "optional": "Fill in to save an address"
+    },
+    "saved": "Profile updated."
+  },
+  "maps": {
+    "title": "Maps and routes",
+    "origin": "Origin",
+    "destination": "Destination",
+    "mode": "Mode",
+    "calculate": "Calculate route",
+    "searching": "Searching...",
+    "noResults": "No results",
+    "distance": "Distance",
+    "duration": "Duration",
+    "provider": "Provider",
+    "startNavigation": "Start navigation",
+    "stopNavigation": "Stop navigation",
+    "recalculated": "Route recalculated",
+    "useMyLocation": "Use my location",
+    "modes": {
+      "Car": "Car",
+      "Motorcycle": "Motorcycle",
+      "PublicTransit": "Public transit"
+    },
+    "unsupported": "unavailable",
+    "pickBoth": "Pick origin and destination from the list.",
+    "geolocationDenied": "Could not get your location."
+  },
+  "admin": {
+    "title": "Administration",
+    "tabs": {
+      "users": "Users",
+      "roles": "Roles and permissions"
+    },
+    "users": {
+      "email": "E-mail",
+      "name": "Name",
+      "roles": "Roles",
+      "created": "Created",
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "updated": "Status updated."
+    },
+    "roles": {
+      "permission": "Permission",
+      "locked": "Locked",
+      "saved": "Role permissions updated.",
+      "save": "Save role"
+    }
+  },
+  "notifications": {
+    "connected": "Real-time notifications connected",
+    "testSent": "Test notification sent."
+  },
+  "validation": {
+    "invalid": "Invalid value",
+    "required": "Required field",
+    "email": "Invalid e-mail",
+    "minlength": "At least {{requiredLength}} characters",
+    "password_requires_uppercase": "Password needs an uppercase letter",
+    "password_requires_lowercase": "Password needs a lowercase letter",
+    "password_requires_digit": "Password needs a digit",
+    "date_of_birth_invalid": "Invalid date of birth",
+    "terms_must_be_accepted": "Accept the terms to continue",
+    "profile_picture_url_invalid": "Invalid picture URL",
+    "invalid_permission": "Unknown permission",
+    "phone": "Invalid phone",
+    "postalCode": "Invalid postal code"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "Cannot reach the server.",
+    "unauthorized": "Session expired. Sign in again.",
+    "forbidden": "You are not allowed to do that.",
+    "not_found": "Resource not found.",
+    "validation_failed": "Review the highlighted fields.",
+    "too_many_requests": "Too many attempts. Wait {{seconds}}s.",
+    "invalid_credentials": "Wrong e-mail or password.",
+    "account_locked": "Account temporarily locked after invalid attempts.",
+    "email_not_confirmed": "Confirm your e-mail before signing in.",
+    "email_already_registered": "This e-mail is already registered.",
+    "invalid_confirmation_token": "Invalid or expired confirmation link.",
+    "user_inactive": "This account is inactive.",
+    "user_not_found": "User not found.",
+    "cannot_deactivate_self": "You cannot deactivate your own account.",
+    "role_locked": "This role cannot be changed.",
+    "role_not_found": "Role not found.",
+    "invalid_postal_code": "Invalid postal code.",
+    "postal_code_not_found": "Postal code not found.",
+    "postal_code_provider_unavailable": "Postal code service unavailable.",
+    "locality_provider_unavailable": "Locality service unavailable.",
+    "geocode_not_found": "Address not found.",
+    "geocoding_provider_unavailable": "Address search service unavailable.",
+    "route_not_found": "No route found.",
+    "routing_provider_unavailable": "Routing service unavailable.",
+    "routing_provider_not_configured": "Routing service not configured.",
+    "transport_mode_not_supported": "Transport mode not supported.",
+    "internal_error": "Internal server error.",
+    "invalid_request": "Invalid request."
+  },
+  "errorPages": {
+    "403": {
+      "title": "Access denied",
+      "message": "You do not have permission to open this page."
+    },
+    "404": {
+      "title": "Page not found",
+      "message": "The address does not exist."
+    },
+    "500": {
+      "title": "Internal error",
+      "message": "Something failed on the server. Try again shortly."
+    },
+    "home": "Go to dashboard"
+  }
+}

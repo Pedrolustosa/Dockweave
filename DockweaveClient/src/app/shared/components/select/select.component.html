@@ -1,0 +1,19 @@
+<select
+  class="field"
+  [class.field-error]="invalid()"
+  [disabled]="disabled()"
+  [value]="value()"
+  (change)="change($event)"
+  (blur)="touched()"
+>
+  <option value="">{{ placeholder() }}</option>
+  @for (option of options(); track option.value) {
+    <option
+      [value]="option.value"
+      [disabled]="option.disabled"
+      [selected]="option.value === value()"
+    >
+      {{ option.label }}
+    </option>
+  }
+</select>

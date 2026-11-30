@@ -1,0 +1,9 @@
+<div class="card flex items-center gap-4">
+  <div class="rounded-lg bg-brand/10 p-3 text-brand">
+    <app-icon [name]="icon()" size="h-6 w-6" />
+  </div>
+  <div>
+    <p class="text-xs uppercase tracking-wide text-muted">{{ label() }}</p>
+    <p class="text-2xl font-semibold" data-testid="stat-value">{{ value() }}</p>
+  </div>
+</div>

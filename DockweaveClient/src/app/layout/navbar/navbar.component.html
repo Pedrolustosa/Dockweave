@@ -1,0 +1,61 @@
+<header
+  class="flex items-center justify-between gap-3 border-b border-line bg-panel px-4 py-3 md:px-8"
+>
+  <button
+    type="button"
+    class="btn btn-ghost md:hidden"
+    (click)="toggleMenu.emit()"
+    aria-label="menu"
+  >
+    <app-icon name="bars-3" />
+  </button>
+  <div class="hidden text-sm text-muted md:block">
+    @if (hub.connected()) {
+      <span class="inline-flex items-center gap-2"
+        ><span class="h-2 w-2 rounded-full bg-emerald-400"></span
+        >{{ 'notifications.connected' | translate }}</span
+      >
+    }
+  </div>
+  <div class="flex items-center gap-2">
+    <label class="sr-only" for="language-select">{{ 'common.language' | translate }}</label>
+    <select
+      id="language-select"
+      class="field w-auto py-1.5"
+      [value]="language.current()"
+      (change)="changeLanguage($event)"
+    >
+      @for (option of language.options; track option.code) {
+        <option [value]="option.code" [selected]="option.code === language.current()">
+          {{ option.label }}
+        </option>
+      }
+    </select>
+    <button
+      type="button"
+      class="btn btn-ghost px-2.5"
+      (click)="theme.toggle()"
+      [attr.aria-label]="'common.theme' | translate"
+    >
+      <app-icon [name]="theme.theme() === 'dark' ? 'sun' : 'moon'" />
+    </button>
+    <span
+      class="relative inline-flex btn btn-ghost px-2.5"
+      [attr.title]="'nav.notifications' | translate"
+    >
+      <app-icon name="bell" />
+      @if (hub.count() > 0) {
+        <span
+          class="absolute -right-1 -top-1 rounded-full bg-brand-strong px-1.5 text-[10px] font-bold text-white"
+          data-testid="bell-count"
+          >{{ hub.count() }}</span
+        >
+      }
+    </span>
+    <span class="hidden text-sm sm:inline">{{ auth.user()?.displayName }}</span>
+    <button type="button" class="btn btn-ghost" (click)="logout()">
+      <app-icon name="arrow-right-on-rectangle" />
+      <span class="hidden sm:inline">{{ 'nav.logout' | translate }}</span>
+    </button>
+  </div>
+</header>
